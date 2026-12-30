@@ -1,0 +1,813 @@
+
+/* =========================================
+   MAIN DASHBOARD
+========================================= */
+
+.seeker-dashboard {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 25px 50px;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   WELCOME HEADER
+========================================= */
+
+.seeker-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, #172554, #2563eb, #4f46e5);
+    color: white;
+    padding: 45px 50px;
+    border-radius: 22px;
+    min-height: 220px;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.18);
+    overflow: hidden;
+}
+
+.seeker-welcome-content {
+    max-width: 720px;
+}
+
+.seeker-welcome-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #bfdbfe;
+    margin-bottom: 12px;
+}
+
+.seeker-dashboard-header h1 {
+    font-size: 32px;
+    margin: 0 0 12px;
+    color: white;
+}
+
+.seeker-dashboard-header p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #dbeafe;
+    margin-bottom: 25px;
+}
+
+.seeker-header-illustration {
+    font-size: 105px;
+    margin-right: 35px;
+}
+
+.browse-jobs-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: white;
+    color: #1d4ed8;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.browse-jobs-btn:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.seeker-stats-section,
+.seeker-section {
+    margin-top: 38px;
+}
+
+.seeker-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.seeker-subtitle {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.seeker-section-heading h2 {
+    font-size: 23px;
+    margin: 7px 0 0;
+    color: #172554;
+}
+
+.seeker-view-all {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.seeker-view-all:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.seeker-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.seeker-stat-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 23px;
+    min-height: 135px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+    transition: 0.3s;
+}
+
+.seeker-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.09);
+}
+
+.seeker-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.seeker-stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    background: #eff6ff;
+}
+
+.seeker-stat-dot {
+    width: 9px;
+    height: 9px;
+    background: #93c5fd;
+    border-radius: 50%;
+}
+
+.seeker-stat-count {
+    font-size: 30px;
+    font-weight: 800;
+    color: #172554;
+    margin: 15px 0 4px;
+}
+
+.seeker-stat-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* STAT CARD COLORS */
+
+.seeker-stat-card.green .seeker-stat-icon {
+    background: #dcfce7;
+}
+
+.seeker-stat-card.green .seeker-stat-dot {
+    background: #22c55e;
+}
+
+.seeker-stat-card.orange .seeker-stat-icon {
+    background: #ffedd5;
+}
+
+.seeker-stat-card.orange .seeker-stat-dot {
+    background: #f97316;
+}
+
+.seeker-stat-card.red .seeker-stat-icon {
+    background: #fee2e2;
+}
+
+.seeker-stat-card.red .seeker-stat-dot {
+    background: #ef4444;
+}
+
+.seeker-stat-card.purple .seeker-stat-icon {
+    background: #f3e8ff;
+}
+
+.seeker-stat-card.purple .seeker-stat-dot {
+    background: #a855f7;
+}
+
+.seeker-stat-card.yellow .seeker-stat-icon {
+    background: #fef9c3;
+}
+
+.seeker-stat-card.yellow .seeker-stat-dot {
+    background: #eab308;
+}
+
+/* =========================================
+   CONTENT SECTIONS
+========================================= */
+
+.seeker-section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+/* =========================================
+   APPLICATION TABLE
+========================================= */
+
+.seeker-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.seeker-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.seeker-table th {
+    background: #f8fafc;
+    color: #64748b;
+    padding: 16px;
+    font-size: 12px;
+    text-align: left;
+    letter-spacing: 0.5px;
+}
+
+.seeker-table td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    color: #475569;
+}
+
+.seeker-table td strong {
+    color: #1e293b;
+}
+
+.seeker-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================================
+   APPLICATION STATUS
+========================================= */
+
+.application-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.application-status.accepted {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.application-status.pending {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+.application-status.rejected {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.seeker-action-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.seeker-action-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   SAVED JOB CARDS
+========================================= */
+
+.seeker-saved-jobs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.seeker-saved-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 23px;
+    transition: 0.3s;
+    background: #ffffff;
+}
+
+.seeker-saved-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.09);
+    transform: translateY(-4px);
+}
+
+.seeker-saved-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eff6ff;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.seeker-saved-card h3 {
+    font-size: 17px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.seeker-company {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.seeker-location {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.seeker-saved-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.seeker-saved-card a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.seeker-empty-state {
+    text-align: center;
+    background: #f8fafc;
+    padding: 35px 20px;
+    border-radius: 14px;
+}
+
+.seeker-empty-state > div {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.seeker-empty-state h3 {
+    color: #172554;
+    margin: 10px 0;
+}
+
+.seeker-empty-state p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   LOADING AND ERROR
+========================================= */
+
+.seeker-loading {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.seeker-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: seeker-spin 0.8s linear infinite;
+}
+
+@keyframes seeker-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.seeker-error {
+    text-align: center;
+    margin: 60px auto;
+    padding: 30px;
+    color: #b91c1c;
+}
+
+/* =========================================
+   JOB RECOMMENDATIONS
+========================================= */
+
+.seeker-recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.seeker-recommendation-card {
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 22px;
+    background: linear-gradient(145deg, #ffffff, #f8fbff);
+    transition: 0.3s;
+}
+
+.seeker-recommendation-card:hover {
+    transform: translateY(-5px);
+    border-color: #60a5fa;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.10);
+}
+
+.seeker-recommendation-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.seeker-match-badge {
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.seeker-recommendation-card h3 {
+    color: #172554;
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.seeker-recommendation-salary {
+    color: #475569;
+    font-size: 13px;
+}
+
+.seeker-match-progress {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 17px 0;
+}
+
+.seeker-match-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #22c55e);
+    border-radius: 20px;
+}
+
+.seeker-matching-skills-title {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.seeker-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.seeker-skill-tags span {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.seeker-recommendation-btn {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 11px;
+    background: #2563eb;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.seeker-recommendation-btn:hover {
+    background: #1d4ed8;
+}
+
+.seeker-recommendation-loading {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* =========================================
+   SAVE JOB AND APPLY NOW BUTTONS
+========================================= */
+
+.seeker-job-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.seeker-save-job-btn,
+.seeker-apply-job-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.seeker-save-job-btn {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.seeker-save-job-btn:hover:not(:disabled) {
+    background: #ffe69c;
+    transform: translateY(-2px);
+}
+
+.seeker-apply-job-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.seeker-apply-job-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.seeker-save-job-btn:disabled,
+.seeker-apply-job-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESUME UPLOAD APPLICATION FORM
+========================================= */
+
+.seeker-apply-form {
+    margin-top: 18px;
+    padding: 17px;
+    background: #f8fafc;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+}
+
+.seeker-apply-form h4 {
+    color: #172554;
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+.seeker-apply-form label {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.seeker-apply-form input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #475569;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.seeker-apply-form input[type="file"]:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.seeker-apply-form p {
+    font-size: 12px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.seeker-apply-form button {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 8px 8px 0 0;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seeker-apply-form button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.seeker-apply-form button:last-child {
+    background: #64748b;
+}
+
+.seeker-apply-form button:last-child:hover:not(:disabled) {
+    background: #475569;
+}
+
+.seeker-apply-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.seeker-apply-error {
+    color: #dc2626;
+    background: #fee2e2;
+    border-radius: 7px;
+    padding: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   SUCCESS AND SAVE MESSAGES
+========================================= */
+
+.seeker-success-message {
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .seeker-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seeker-saved-jobs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seeker-recommendation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seeker-header-illustration {
+        font-size: 75px;
+        margin-right: 5px;
+    }
+}
+
+/* =========================================
+   MOBILE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .seeker-dashboard {
+        padding: 0 14px 35px;
+        margin-top: 20px;
+    }
+
+    .seeker-dashboard-header {
+        padding: 28px 22px;
+        border-radius: 16px;
+    }
+
+    .seeker-dashboard-header h1 {
+        font-size: 24px;
+    }
+
+    .seeker-dashboard-header p {
+        font-size: 13px;
+    }
+
+    .seeker-header-illustration {
+        display: none;
+    }
+
+    .seeker-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .seeker-stat-card {
+        padding: 17px;
+        min-height: 120px;
+    }
+
+    .seeker-stat-count {
+        font-size: 25px;
+    }
+
+    .seeker-stat-card h3 {
+        font-size: 12px;
+    }
+
+    .seeker-section {
+        padding: 18px 14px;
+    }
+
+    .seeker-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .seeker-saved-jobs {
+        grid-template-columns: 1fr;
+    }
+
+    .seeker-recommendation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .seeker-job-actions {
+        flex-direction: column;
+    }
+
+    .seeker-save-job-btn,
+    .seeker-apply-job-btn {
+        width: 100%;
+    }
+
+    .seeker-apply-form {
+        padding: 13px;
+    }
+}

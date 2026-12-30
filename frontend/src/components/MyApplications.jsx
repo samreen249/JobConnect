@@ -1,0 +1,447 @@
+
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+
+import {
+    getMyApplications,
+    getAllJobs,
+    uploadResume,
+    updateApplicationResume
+} from '../services/jobService';
+
+function MyApplications() {
+
+    const navigate = useNavigate();
+
+    const [applications, setApplications] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const [uploadingId, setUploadingId] = useState(null);
+    const [uploadMessages, setUploadMessages] = useState({});
+
+    // Get logged-in user
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+    // Fetch applications from backend
+    const fetchApplications = async () => {
+
+        if (!user || !user.userId) {
+            setError('Please login to view your applications.');
+            setLoading(false);
+            return;
+        }
+
+        setLoading(true);
+        setError('');
+
+        try {
+
+            // Get applications using actual logged-in user ID
+            const applicationData = await getMyApplications(user.userId);
+
+            const jobData = await getAllJobs();
+
+            const combinedData = applicationData.map((application) => {
+
+                const job = jobData.find(
+                    (job) => job.jobId === application.jobId
+                );
+
+                return { ...application, job };
+
+            });
+
+            setApplications(combinedData);
+
+        } catch (err) {
+
+            console.error('Error fetching applications:', err);
+            setError('Unable to load applications.');
+
+        } finally {
+
+            setLoading(false);
+
+        }
+    };
+
+    useEffect(() => {
+        fetchApplications();
+    }, []);
+
+    // Get application status class
+    const getStatusClass = (status) => {
+        return (status || 'Pending').toLowerCase();
+    };
+
+    // Extract PDF filename
+    const getResumeFileName = (resumePath) => {
+        return resumePath?.split('/').pop();
+    };
+
+    // View resume
+    const handleViewResume = (resumePath) => {
+
+        const fileName = getResumeFileName(resumePath);
+
+        if (fileName) {
+
+            window.open(
+                `http://localhost:8080/api/resumes/view/${encodeURIComponent(fileName)}`,
+                '_blank',
+                'noopener,noreferrer'
+            );
+
+        }
+    };
+
+    // Download resume
+    const handleDownloadResume = (resumePath) => {
+
+        const fileName = getResumeFileName(resumePath);
+
+        if (fileName) {
+
+            window.open(
+                `http://localhost:8080/api/resumes/download/${encodeURIComponent(fileName)}`,
+                '_blank',
+                'noopener,noreferrer'
+            );
+
+        }
+    };
+
+    // Upload or replace resume
+    const handleUploadResume = async (applicationId, file) => {
+
+        if (!file) {
+            return;
+        }
+
+        // Validate PDF format
+        if (!file.name.toLowerCase().endsWith('.pdf')) {
+
+            setUploadMessages((previous) => ({
+                ...previous,
+                [applicationId]: 'Please select a PDF file.'
+            }));
+
+            return;
+        }
+
+        // Validate file size (5 MB maximum)
+        if (file.size > 5 * 1024 * 1024) {
+
+            setUploadMessages((previous) => ({
+                ...previous,
+                [applicationId]: 'Resume must be smaller than 5 MB.'
+            }));
+
+            return;
+        }
+
+        setUploadingId(applicationId);
+
+        setUploadMessages((previous) => ({
+            ...previous,
+            [applicationId]: 'Uploading resume...'
+        }));
+
+        try {
+
+            // Step 1: Upload PDF to backend
+            const resumePath = await uploadResume(file);
+
+            // Step 2: Update existing application
+            await updateApplicationResume(
+                applicationId,
+                resumePath
+            );
+
+            // Step 3: Update frontend state
+            setApplications((previousApplications) =>
+                previousApplications.map((application) =>
+                    application.applicationId === applicationId
+                        ? { ...application, resumePath }
+                        : application
+                )
+            );
+
+            setUploadMessages((previous) => ({
+                ...previous,
+                [applicationId]: 'Resume uploaded successfully!'
+            }));
+
+        } catch (err) {
+
+            console.error('Resume upload failed:', err);
+
+            setUploadMessages((previous) => ({
+                ...previous,
+                [applicationId]: 'Resume upload failed. Please try again.'
+            }));
+
+        } finally {
+
+            setUploadingId(null);
+
+        }
+    };
+
+    return (
+
+        <div className="my-applications">
+
+            {/* Page Header */}
+            <div className="applications-header">
+
+                <div>
+
+                    <h1>My Applications</h1>
+
+                    <p>
+                        Track and manage your job applications.
+                    </p>
+
+                </div>
+
+                <button
+                    className="refresh-btn"
+                    onClick={fetchApplications}
+                    disabled={loading}
+                >
+                    {loading ? 'Refreshing...' : 'Refresh Applications'}
+                </button>
+
+            </div>
+
+            {/* Back to Home */}
+            <Link to="/" className="back-home-btn">
+                ← Back to Home
+            </Link>
+
+            {/* Loading */}
+            {loading ? (
+
+                <h2 className="loading-message">
+                    Loading your applications...
+                </h2>
+
+            ) : error ? (
+
+                <div className="empty-applications">
+
+                    <p className="error-message">{error}</p>
+
+                    <button onClick={() => navigate('/login')}>
+                        Login
+                    </button>
+
+                </div>
+
+            ) : applications.length === 0 ? (
+
+                <div className="empty-applications">
+
+                    <h2>No Applications Yet</h2>
+
+                    <p>
+                        Explore available jobs and apply for your first job!
+                    </p>
+
+                    <Link to="/">
+                        Explore Jobs
+                    </Link>
+
+                </div>
+
+            ) : (
+
+                <>
+
+                    <h2 className="application-count">
+                        Your Applications ({applications.length})
+                    </h2>
+
+                    <div className="application-list">
+
+                        {applications.map((application) => (
+
+                            <div
+                                className="application-card"
+                                key={application.applicationId}
+                            >
+
+                                {/* Job Information */}
+                                <div className="application-card-header">
+
+                                    <div>
+
+                                        <h2>
+                                            {application.job
+                                                ? application.job.jobTitle
+                                                : 'Job details unavailable'}
+                                        </h2>
+
+                                        <p className="company-name">
+                                            {application.job?.companyName || ''}
+                                        </p>
+
+                                    </div>
+
+                                    <span
+                                        className={`status-badge ${getStatusClass(application.applicationStatus)}`}
+                                    >
+                                        {application.applicationStatus}
+                                    </span>
+
+                                </div>
+
+                                {/* Application Details */}
+                                <div className="application-info">
+
+                                    <p>
+                                        <strong>Location:</strong>{' '}
+                                        {application.job?.location || 'Not available'}
+                                    </p>
+
+                                    <p>
+                                        <strong>Applied Date:</strong>{' '}
+                                        {new Date(
+                                            application.applicationDate
+                                        ).toLocaleDateString()}
+                                    </p>
+
+                                    <p>
+                                        <strong>Application ID:</strong>{' '}
+                                        {application.applicationId}
+                                    </p>
+
+                                    <p>
+                                        <strong>Resume:</strong>{' '}
+                                        {application.resumePath
+                                            ? getResumeFileName(application.resumePath)
+                                            : 'Not uploaded'}
+                                    </p>
+
+                                </div>
+
+                                {/* Resume Actions */}
+                                <div className="resume-actions">
+
+                                    {application.resumePath ? (
+
+                                        <>
+
+                                            {/* View Resume */}
+                                            <button
+                                                className="application-details-btn"
+                                                onClick={() =>
+                                                    handleViewResume(
+                                                        application.resumePath
+                                                    )
+                                                }
+                                            >
+                                                View Resume
+                                            </button>
+
+                                            {/* Download Resume */}
+                                            <button
+                                                className="application-details-btn"
+                                                onClick={() =>
+                                                    handleDownloadResume(
+                                                        application.resumePath
+                                                    )
+                                                }
+                                            >
+                                                Download Resume
+                                            </button>
+
+                                        </>
+
+                                    ) : (
+
+                                        <p>
+                                            No resume attached to this application.
+                                        </p>
+
+                                    )}
+
+                                    {/* Upload or Replace Resume */}
+                                    <label
+                                        className="application-details-btn upload-resume-btn"
+                                        htmlFor={`resume-${application.applicationId}`}
+                                    >
+
+                                        {uploadingId === application.applicationId
+                                            ? 'Uploading...'
+                                            : application.resumePath
+                                                ? 'Replace Resume'
+                                                : 'Upload Resume'}
+
+                                    </label>
+
+                                    <input
+                                        id={`resume-${application.applicationId}`}
+                                        type="file"
+                                        accept=".pdf,application/pdf"
+                                        style={{ display: 'none' }}
+                                        disabled={uploadingId !== null}
+                                        onChange={(e) => {
+
+                                            const file = e.target.files?.[0];
+
+                                            if (file) {
+
+                                                handleUploadResume(
+                                                    application.applicationId,
+                                                    file
+                                                );
+
+                                            }
+
+                                            e.target.value = '';
+
+                                        }}
+                                    />
+
+                                </div>
+
+                                {/* Upload Message */}
+                                {uploadMessages[application.applicationId] && (
+
+                                    <p className="upload-message">
+                                        {uploadMessages[application.applicationId]}
+                                    </p>
+
+                                )}
+
+                                {/* View Job Details */}
+                                {application.job && (
+
+                                    <Link
+                                        to={`/jobs/${application.jobId}`}
+                                        className="application-details-btn"
+                                    >
+                                        View Job Details
+                                    </Link>
+
+                                )}
+
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                </>
+
+            )}
+
+        </div>
+
+    );
+
+}
+
+export default MyApplications;

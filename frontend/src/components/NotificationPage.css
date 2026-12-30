@@ -1,0 +1,161 @@
+
+.notification-page {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+    min-height: 65vh;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.notification-header h1 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.notification-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.notification-count {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.notification-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+}
+
+.notification-card.unread {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+}
+
+.notification-card.read {
+    background: #ffffff;
+}
+
+.notification-card-content {
+    flex: 1;
+}
+
+.notification-message-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification-message-text p {
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.notification-dot {
+    min-width: 9px;
+    height: 9px;
+    background: #2563eb;
+    border-radius: 50%;
+}
+
+.notification-card.read .notification-dot {
+    background: #cbd5e1;
+}
+
+.notification-date {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 10px;
+    margin-left: 19px;
+}
+
+.mark-read-button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mark-read-button:hover {
+    background: #1d4ed8;
+}
+
+.read-label {
+    color: #15803d;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.notification-empty {
+    text-align: center;
+    padding: 70px 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.notification-empty h2 {
+    color: #1e293b;
+}
+
+.notification-empty p,
+.notification-message {
+    color: #64748b;
+}
+
+.notification-error {
+    text-align: center;
+    color: #dc2626;
+}
+
+.notification-error button {
+    padding: 10px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .notification-page {
+        padding: 15px;
+    }
+
+    .notification-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .notification-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
