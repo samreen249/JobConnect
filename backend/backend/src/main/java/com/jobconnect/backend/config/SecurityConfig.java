@@ -46,6 +46,7 @@ public class SecurityConfig {
                     .requestMatchers(
                             "/api/auth/login",
                             "/api/auth/register",
+                            "/api/auth/resend-registration-otp",
                             "/api/auth/verify-registration-otp"
                     ).permitAll()
 
@@ -80,6 +81,13 @@ public class SecurityConfig {
                     // Notification APIs
                     .requestMatchers("/api/notifications/**")
                     .authenticated()
+
+                    // Recommendations, Saved Jobs and Job Alerts APIs
+                    .requestMatchers(
+                            "/api/recommendations/**",
+                            "/api/saved-jobs/**",
+                            "/api/job-alerts/**"
+                    ).authenticated()
 
                     // Resume upload
                     .requestMatchers(

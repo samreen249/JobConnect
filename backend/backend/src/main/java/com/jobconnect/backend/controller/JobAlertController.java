@@ -15,7 +15,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/job-alerts")
-@CrossOrigin(origins = "http://localhost:5173")
 public class JobAlertController {
 
     private final JobAlertRepository jobAlertRepository;

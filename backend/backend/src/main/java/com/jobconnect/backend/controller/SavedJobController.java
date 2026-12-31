@@ -16,7 +16,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/saved-jobs")
-@CrossOrigin(origins = "http://localhost:5173")
 public class SavedJobController {
 
     private final SavedJobRepository savedJobRepository;

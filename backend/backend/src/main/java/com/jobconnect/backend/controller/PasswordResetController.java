@@ -10,7 +10,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth/password")
-@CrossOrigin(origins = "http://localhost:5173")
 public class PasswordResetController {
 
     private final PasswordResetService passwordResetService;

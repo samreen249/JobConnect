@@ -37,6 +37,8 @@ function AdminDashboard() {
     const user = JSON.parse(
         localStorage.getItem('user') || 'null'
     );
+    const userId = user?.userId;
+    const userRole = user?.userRole;
 
     const token = localStorage.getItem('token');
 
@@ -51,7 +53,7 @@ function AdminDashboard() {
 
         const fetchDashboard = async () => {
 
-            if (!user || user.userRole !== 'ADMIN') {
+            if (!userId || userRole !== 'ADMIN') {
                 setError('Access denied! Admin only.');
                 setLoading(false);
                 return;
@@ -65,28 +67,32 @@ function AdminDashboard() {
 
             try {
 
-                const id = user.userId;
+                const requestConfig = {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                };
 
                 const [s, u, j, a] = await Promise.all([
 
                     axios.get(
-                        `https://jobconnect-fvcb.onrender.com/api/admin/dashboard/${id}`,
-                        config
+                        `https://jobconnect-fvcb.onrender.com/api/admin/dashboard/${userId}`,
+                        requestConfig
                     ),
 
                     axios.get(
-                        `https://jobconnect-fvcb.onrender.com/api/admin/users/${id}`,
-                        config
+                        `https://jobconnect-fvcb.onrender.com/api/admin/users/${userId}`,
+                        requestConfig
                     ),
 
                     axios.get(
-                        `https://jobconnect-fvcb.onrender.com/api/admin/jobs/${id}`,
-                        config
+                        `https://jobconnect-fvcb.onrender.com/api/admin/jobs/${userId}`,
+                        requestConfig
                     ),
 
                     axios.get(
-                        `https://jobconnect-fvcb.onrender.com/api/admin/applications/${id}`,
-                        config
+                        `https://jobconnect-fvcb.onrender.com/api/admin/applications/${userId}`,
+                        requestConfig
                     )
 
                 ]);
@@ -114,7 +120,7 @@ function AdminDashboard() {
 
         fetchDashboard();
 
-    }, []);
+    }, [userId, userRole, token]);
 
     // Update application status
     const handleStatusChange = async (

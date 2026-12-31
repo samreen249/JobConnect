@@ -41,19 +41,24 @@ import './App.css';
 
 function SavedJobsPage() {
 
-    const [savedJobs, setSavedJobs] = useState([]);
-    const [loading, setLoading] = useState(true);
-
     const user = JSON.parse(
         localStorage.getItem('user') || 'null'
     );
+    const userId = user?.userId;
+
+    const [savedJobs, setSavedJobs] = useState([]);
+    const [loading, setLoading] = useState(Boolean(userId));
 
     useEffect(() => {
+
+        if (!userId) {
+            return;
+        }
 
         const fetchSavedJobs = async () => {
 
             try {
-                const data = await getSavedJobs(user.userId);
+                const data = await getSavedJobs(userId);
                 setSavedJobs(data);
             } catch (error) {
                 console.error('Error fetching saved jobs:', error);
@@ -63,13 +68,9 @@ function SavedJobsPage() {
             }
         };
 
-        if (user?.userId) {
-            fetchSavedJobs();
-        } else {
-            setLoading(false);
-        }
+        fetchSavedJobs();
 
-    }, []);
+    }, [userId]);
 
     const handleRemove = async (jobId) => {
 

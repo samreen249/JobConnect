@@ -35,12 +35,13 @@ function JobSeekerDashboard() {
     const [saveMessage, setSaveMessage] = useState("");
 
     const user = JSON.parse(localStorage.getItem("user") || "null");
+    const userId = user?.userId;
 
     useEffect(() => {
 
         const loadDashboard = async () => {
 
-            if (!user || !user.userId) {
+            if (!userId) {
                 setError("Please login to view your dashboard.");
                 setLoading(false);
                 return;
@@ -50,8 +51,8 @@ function JobSeekerDashboard() {
                 const [jobsData, applicationsData, savedJobsData] =
                     await Promise.all([
                         getAllJobs(),
-                        getMyApplications(user.userId),
-                        getSavedJobs(user.userId)
+                        getMyApplications(userId),
+                        getSavedJobs(userId)
                     ]);
 
                 setJobs(Array.isArray(jobsData) ? jobsData : []);
@@ -73,7 +74,7 @@ function JobSeekerDashboard() {
 
         loadDashboard();
 
-    }, []);
+    }, [userId]);
 
     useEffect(() => {
 

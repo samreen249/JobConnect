@@ -24,10 +24,12 @@ function Register() {
     const [loading, setLoading] = useState(false);
     const [countdown, setCountdown] = useState(0);
 
+    const hasCountdown = countdown > 0;
+
     // OTP countdown timer
     useEffect(() => {
 
-        if (!otpStep || countdown <= 0) {
+        if (!otpStep || !hasCountdown) {
             return;
         }
 
@@ -37,7 +39,7 @@ function Register() {
 
         return () => clearInterval(timer);
 
-    }, [otpStep, countdown > 0]);
+    }, [otpStep, hasCountdown]);
 
     // Password requirements
     const requirements = [

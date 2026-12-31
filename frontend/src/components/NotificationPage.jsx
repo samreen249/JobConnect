@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
     getMyNotifications,
@@ -47,7 +47,36 @@ function NotificationPage() {
 
     useEffect(() => {
 
-        loadNotifications();
+        let cancelled = false;
+
+        const initNotifications = async () => {
+            try {
+                const [notificationData, countData] = await Promise.all([
+                    getMyNotifications(),
+                    getUnreadNotificationCount()
+                ]);
+
+                if (!cancelled) {
+                    setNotifications(notificationData);
+                    setUnreadCount(countData.unreadCount);
+                }
+            } catch (err) {
+                console.error("Notification loading error:", err);
+                if (!cancelled) {
+                    setError("Unable to load notifications. Please try again.");
+                }
+            } finally {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        initNotifications();
+
+        return () => {
+            cancelled = true;
+        };
 
     }, []);
 

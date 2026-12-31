@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 import {
     getMyApplications,
@@ -13,19 +14,22 @@ function MyApplications() {
 
     const navigate = useNavigate();
 
-    const [applications, setApplications] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
-    const [uploadingId, setUploadingId] = useState(null);
-    const [uploadMessages, setUploadMessages] = useState({});
-
     // Get logged-in user
     const user = JSON.parse(localStorage.getItem('user') || 'null');
+    const userId = user?.userId;
+
+    const [applications, setApplications] = useState([]);
+    const [loading, setLoading] = useState(Boolean(userId));
+    const [error, setError] = useState(
+        userId ? '' : 'Please login to view your applications.'
+    );
+    const [uploadingId, setUploadingId] = useState(null);
+    const [uploadMessages, setUploadMessages] = useState({});
 
     // Fetch applications from backend
     const fetchApplications = async () => {
 
-        if (!user || !user.userId) {
+        if (!userId) {
             setError('Please login to view your applications.');
             setLoading(false);
             return;
@@ -37,7 +41,7 @@ function MyApplications() {
         try {
 
             // Get applications using actual logged-in user ID
-            const applicationData = await getMyApplications(user.userId);
+            const applicationData = await getMyApplications(userId);
 
             const jobData = await getAllJobs();
 
@@ -66,8 +70,47 @@ function MyApplications() {
     };
 
     useEffect(() => {
-        fetchApplications();
-    }, []);
+        if (!userId) {
+            return;
+        }
+
+        let cancelled = false;
+
+        const loadInitialApplications = async () => {
+            try {
+                const [applicationData, jobData] = await Promise.all([
+                    getMyApplications(userId),
+                    getAllJobs()
+                ]);
+
+                const combinedData = applicationData.map((application) => {
+                    const job = jobData.find(
+                        (job) => job.jobId === application.jobId
+                    );
+                    return { ...application, job };
+                });
+
+                if (!cancelled) {
+                    setApplications(combinedData);
+                }
+            } catch (err) {
+                console.error('Error fetching applications:', err);
+                if (!cancelled) {
+                    setError('Unable to load applications.');
+                }
+            } finally {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadInitialApplications();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [userId]);
 
     // Get application status class
     const getStatusClass = (status) => {
@@ -79,35 +122,64 @@ function MyApplications() {
         return resumePath?.split('/').pop();
     };
 
-    // View resume
-    const handleViewResume = (resumePath) => {
+    // View resume (with JWT Authorization header via axios)
+    const handleViewResume = async (resumePath) => {
 
         const fileName = getResumeFileName(resumePath);
 
-        if (fileName) {
+        if (!fileName) {
+            return;
+        }
 
-            window.open(
+        try {
+            const response = await axios.get(
                 `https://jobconnect-fvcb.onrender.com/api/resumes/view/${encodeURIComponent(fileName)}`,
-                '_blank',
-                'noopener,noreferrer'
+                { responseType: 'blob' }
             );
 
+            const blobUrl = URL.createObjectURL(
+                new Blob([response.data], { type: 'application/pdf' })
+            );
+
+            window.open(blobUrl, '_blank', 'noopener,noreferrer');
+
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        } catch (err) {
+            console.error('Error viewing resume:', err);
+            alert('Unable to view resume. Please try again.');
         }
     };
 
-    // Download resume
-    const handleDownloadResume = (resumePath) => {
+    // Download resume (with JWT Authorization header via axios)
+    const handleDownloadResume = async (resumePath) => {
 
         const fileName = getResumeFileName(resumePath);
 
-        if (fileName) {
+        if (!fileName) {
+            return;
+        }
 
-            window.open(
+        try {
+            const response = await axios.get(
                 `https://jobconnect-fvcb.onrender.com/api/resumes/download/${encodeURIComponent(fileName)}`,
-                '_blank',
-                'noopener,noreferrer'
+                { responseType: 'blob' }
             );
 
+            const blobUrl = URL.createObjectURL(
+                new Blob([response.data], { type: 'application/pdf' })
+            );
+
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        } catch (err) {
+            console.error('Error downloading resume:', err);
+            alert('Unable to download resume. Please try again.');
         }
     };
 

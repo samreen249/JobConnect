@@ -11,26 +11,29 @@ import {
 function JobAlerts() {
 
     const user = JSON.parse(localStorage.getItem('user') || 'null');
+    const userId = user?.userId;
 
     const [keyword, setKeyword] = useState('');
     const [location, setLocation] = useState('');
 
     const [alerts, setAlerts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(Boolean(userId));
     const [message, setMessage] = useState('');
-    const [error, setError] = useState('');
+    const [error, setError] = useState(
+        userId ? '' : 'Please login to view your job alerts.'
+    );
 
     // Get all job alerts
     const fetchAlerts = async () => {
 
-        if (!user?.userId) {
+        if (!userId) {
             setError('Please login to view your job alerts.');
             setLoading(false);
             return;
         }
 
         try {
-            const data = await getJobAlerts(user.userId);
+            const data = await getJobAlerts(userId);
             setAlerts(data);
         } catch (err) {
             console.error(err);
@@ -41,8 +44,36 @@ function JobAlerts() {
     };
 
     useEffect(() => {
-        fetchAlerts();
-    }, []);
+        if (!userId) {
+            return;
+        }
+
+        let cancelled = false;
+
+        const loadInitialAlerts = async () => {
+            try {
+                const data = await getJobAlerts(userId);
+                if (!cancelled) {
+                    setAlerts(data);
+                }
+            } catch (err) {
+                console.error(err);
+                if (!cancelled) {
+                    setError('Unable to load job alerts.');
+                }
+            } finally {
+                if (!cancelled) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadInitialAlerts();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [userId]);
 
     // Create job alert
     const handleCreateAlert = async (e) => {

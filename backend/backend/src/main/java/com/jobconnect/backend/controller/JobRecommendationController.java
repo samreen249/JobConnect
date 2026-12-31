@@ -10,7 +10,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/recommendations")
-@CrossOrigin(origins = "http://localhost:5173")
 public class JobRecommendationController {
 
     private final JobRecommendationService recommendationService;
