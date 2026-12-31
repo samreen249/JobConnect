@@ -85,7 +85,7 @@ function ResetPassword() {
             setLoading(true);
 
             const response = await axios.post(
-                'http://localhost:8080/api/auth/password/reset',
+                'http://https://jobconnect-fvcb.onrender.com/api/auth/password/reset',
                 {
                     email: email,
                     otp: otp,

@@ -1,12 +1,12 @@
 
 import axios from "axios";
 
-const API_URL = "http://localhost:8080/api/jobs";
-const APPLICATION_API_URL = "http://localhost:8080/api/applications";
-const RESUME_API_URL = "http://localhost:8080/api/resumes";
-const SAVED_JOBS_API_URL = "http://localhost:8080/api/saved-jobs";
-const JOB_ALERTS_API_URL = "http://localhost:8080/api/job-alerts";
-const NOTIFICATIONS_API_URL = "http://localhost:8080/api/notifications";
+const API_URL = "http://https://jobconnect-fvcb.onrender.com/api/jobs";
+const APPLICATION_API_URL = "http://https://jobconnect-fvcb.onrender.com/api/applications";
+const RESUME_API_URL = "http://https://jobconnect-fvcb.onrender.com/api/resumes";
+const SAVED_JOBS_API_URL = "http://https://jobconnect-fvcb.onrender.com/api/saved-jobs";
+const JOB_ALERTS_API_URL = "http://https://jobconnect-fvcb.onrender.com/api/job-alerts";
+const NOTIFICATIONS_API_URL = "http://https://jobconnect-fvcb.onrender.com/api/notifications";
 
 // JWT AUTHENTICATION INTERCEPTOR
 axios.interceptors.request.use(
@@ -252,7 +252,7 @@ export const markNotificationAsRead = async (notificationId) => {
 export const getJobRecommendations = async () => {
     try {
         const response = await axios.get(
-            "http://localhost:8080/api/recommendations"
+            "http://https://jobconnect-fvcb.onrender.com/api/recommendations"
         );
 
         return response.data;

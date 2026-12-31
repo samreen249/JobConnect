@@ -5,6 +5,8 @@ import axios from 'axios';
 
 function Profile() {
 
+    const API_URL = 'https://jobconnect-fvcb.onrender.com';
+
     const [user, setUser] = useState(() => {
         return JSON.parse(localStorage.getItem('user') || 'null');
     });
@@ -46,7 +48,7 @@ function Profile() {
             try {
 
                 const response = await axios.get(
-                    'http://localhost:8080/api/profile',
+                    `${API_URL}/api/profile`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -106,7 +108,7 @@ function Profile() {
             setProfileLoading(true);
 
             const response = await axios.put(
-                'http://localhost:8080/api/profile',
+                `${API_URL}/api/profile`,
                 {
                     fullName: fullName.trim(),
                     skills: skills.trim(),
@@ -202,7 +204,7 @@ function Profile() {
             setLoading(true);
 
             const response = await axios.post(
-                `http://localhost:8080/api/auth/change-password?userId=${userId}`,
+                `${API_URL}/api/auth/change-password?userId=${userId}`,
                 {
                     currentPassword,
                     newPassword,

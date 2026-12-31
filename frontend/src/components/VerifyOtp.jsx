@@ -53,7 +53,7 @@ function VerifyOtp() {
             setLoading(true);
 
             const response = await axios.post(
-                'http://localhost:8080/api/auth/password/verify-otp',
+                'http://https://jobconnect-fvcb.onrender.com/api/auth/password/verify-otp',
                 {
                     email,
                     otp
@@ -99,7 +99,7 @@ function VerifyOtp() {
             setOtp('');
 
             await axios.post(
-                'http://localhost:8080/api/auth/password/forgot',
+                'http://https://jobconnect-fvcb.onrender.com/api/auth/password/forgot',
                 {
                     email
                 }

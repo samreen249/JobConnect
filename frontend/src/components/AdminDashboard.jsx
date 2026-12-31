@@ -70,22 +70,22 @@ function AdminDashboard() {
                 const [s, u, j, a] = await Promise.all([
 
                     axios.get(
-                        `http://localhost:8080/api/admin/dashboard/${id}`,
+                        `http://https://jobconnect-fvcb.onrender.com/api/admin/dashboard/${id}`,
                         config
                     ),
 
                     axios.get(
-                        `http://localhost:8080/api/admin/users/${id}`,
+                        `http://https://jobconnect-fvcb.onrender.com/api/admin/users/${id}`,
                         config
                     ),
 
                     axios.get(
-                        `http://localhost:8080/api/admin/jobs/${id}`,
+                        `http://https://jobconnect-fvcb.onrender.com/api/admin/jobs/${id}`,
                         config
                     ),
 
                     axios.get(
-                        `http://localhost:8080/api/admin/applications/${id}`,
+                        `http://https://jobconnect-fvcb.onrender.com/api/admin/applications/${id}`,
                         config
                     )
 
@@ -127,7 +127,7 @@ function AdminDashboard() {
             setUpdatingId(applicationId);
 
             const response = await axios.put(
-                `http://localhost:8080/api/applications/${applicationId}/status`,
+                `http://https://jobconnect-fvcb.onrender.com/api/applications/${applicationId}/status`,
                 {
                     applicationStatus: newStatus
                 },
@@ -206,7 +206,7 @@ function AdminDashboard() {
         try {
 
             const response = await axios.put(
-                `http://localhost:8080/api/jobs/${editingJobId}`,
+                `http://https://jobconnect-fvcb.onrender.com/api/jobs/${editingJobId}`,
                 {
                     ...editJob,
                     postedBy: jobs.find(
@@ -269,7 +269,7 @@ function AdminDashboard() {
         try {
 
             await axios.delete(
-                `http://localhost:8080/api/jobs/${job.jobId}`,
+                `http://https://jobconnect-fvcb.onrender.com/api/jobs/${job.jobId}`,
                 config
             );
 

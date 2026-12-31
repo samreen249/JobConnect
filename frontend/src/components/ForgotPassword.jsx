@@ -36,7 +36,7 @@ function ForgotPassword() {
             setLoading(true);
 
             const response = await axios.post(
-                'http://localhost:8080/api/auth/password/forgot',
+                'http://https://jobconnect-fvcb.onrender.com/api/auth/password/forgot',
                 {
                     email: cleanedEmail
                 }

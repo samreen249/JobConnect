@@ -116,7 +116,7 @@ function Register() {
         try {
 
             const response = await axios.post(
-                'http://localhost:8080/api/auth/register',
+                'http://https://jobconnect-fvcb.onrender.com/api/auth/register',
                 {
                     fullName,
                     email,
@@ -167,7 +167,7 @@ function Register() {
         try {
 
             const response = await axios.post(
-                'http://localhost:8080/api/auth/verify-registration-otp',
+                'http://https://jobconnect-fvcb.onrender.com/api/auth/verify-registration-otp',
                 {
                     email,
                     otp
@@ -209,7 +209,7 @@ function Register() {
         try {
 
             const response = await axios.post(
-                'http://localhost:8080/api/auth/resend-registration-otp',
+                'http://https://jobconnect-fvcb.onrender.com/api/auth/resend-registration-otp',
                 {
                     email
                 }

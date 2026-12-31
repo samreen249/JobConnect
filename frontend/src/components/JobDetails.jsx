@@ -21,7 +21,7 @@ function JobDetails() {
         const fetchJob = async () => {
             try {
                 const response = await axios.get(
-                    `http://localhost:8080/api/jobs/${id}`
+                    `http://https://jobconnect-fvcb.onrender.com/api/jobs/${id}`
                 );
 
                 setJob(response.data);
@@ -93,7 +93,7 @@ function JobDetails() {
             formData.append('file', resume);
 
             const uploadResponse = await axios.post(
-                'http://localhost:8080/api/resumes/upload',
+                'http://https://jobconnect-fvcb.onrender.com/api/resumes/upload',
                 formData
             );
 
