@@ -33,14 +33,27 @@ public class PasswordResetController {
             );
         }
 
-        passwordResetService.sendOtp(email);
+        try {
+            passwordResetService.sendOtp(email);
 
-        return ResponseEntity.ok(
-                Map.of(
-                        "message",
-                        "If the email is registered, an OTP has been sent."
-                )
-        );
+            return ResponseEntity.ok(
+                    Map.of(
+                            "message",
+                            "If the email is registered, an OTP has been sent."
+                    )
+            );
+        } catch (Exception exception) {
+            System.err.println(
+                    "Password reset OTP email failed: " + exception.getMessage()
+            );
+
+            return ResponseEntity.internalServerError().body(
+                    Map.of(
+                            "message",
+                            "Unable to send password reset OTP. Please try again."
+                    )
+            );
+        }
     }
 
     // 2. Verify OTP

@@ -83,6 +83,9 @@ public class AuthController {
             );
 
         } catch (Exception exception) {
+            System.err.println(
+                    "Registration OTP email failed: " + exception.getMessage()
+            );
 
             return ResponseEntity.internalServerError().body(
                     Map.of(
@@ -123,6 +126,9 @@ public class AuthController {
             );
 
         } catch (Exception exception) {
+            System.err.println(
+                    "Resend registration OTP email failed: " + exception.getMessage()
+            );
 
             return ResponseEntity.internalServerError().body(
                     Map.of(
