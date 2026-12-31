@@ -49,18 +49,17 @@ public class SecurityConfig {
                             "/api/auth/verify-registration-otp"
                     ).permitAll()
 
-                    // Forgot Password APIs are public
+                    // Forgot Password APIs
                     .requestMatchers(
                             "/api/auth/password/forgot",
                             "/api/auth/password/verify-otp",
                             "/api/auth/password/reset"
                     ).permitAll()
 
-                    // Only Admin can access Admin APIs
+                    // Admin APIs
                     .requestMatchers("/api/admin/**")
                     .hasRole("ADMIN")
 
-                    // Only Admin can view registered users
                     .requestMatchers("/api/users/**")
                     .hasRole("ADMIN")
 
@@ -70,25 +69,25 @@ public class SecurityConfig {
                             "/api/applications/*/status"
                     ).hasRole("ADMIN")
 
-                    // Application APIs require login
+                    // Application APIs
                     .requestMatchers("/api/applications/**")
                     .authenticated()
 
-                    // Profile APIs require login
+                    // Profile APIs
                     .requestMatchers("/api/profile/**")
                     .authenticated()
 
-                    // Notification APIs require login
+                    // Notification APIs
                     .requestMatchers("/api/notifications/**")
                     .authenticated()
 
-                    // Resume upload: Job Seeker or Admin
+                    // Resume upload
                     .requestMatchers(
                             HttpMethod.POST,
                             "/api/resumes/upload"
                     ).hasAnyRole("JOB_SEEKER", "ADMIN")
 
-                    // Resume view and download require login
+                    // Resume view and download
                     .requestMatchers(
                             HttpMethod.GET,
                             "/api/resumes/view/**",
@@ -114,7 +113,6 @@ public class SecurityConfig {
                             "/api/jobs/**"
                     ).hasRole("ADMIN")
 
-                    // Other APIs remain public
                     .anyRequest().permitAll()
             )
 
@@ -132,11 +130,20 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of(
+                        "http://localhost:5173",
+                        "https://job-connect-beta-ivory.vercel.app"
+                )
         );
 
         configuration.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                List.of(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "OPTIONS"
+                )
         );
 
         configuration.setAllowedHeaders(List.of("*"));
