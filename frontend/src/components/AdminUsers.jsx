@@ -29,7 +29,7 @@ function AdminUsers() {
             try {
 
                 const response = await axios.get(
-                    'http://https://jobconnect-fvcb.onrender.com/api/users',
+                    'https://jobconnect-fvcb.onrender.com/api/users',
                     {
                         headers: {
                             Authorization: `Bearer ${token}`
@@ -104,7 +104,7 @@ function AdminUsers() {
         try {
 
             const response = await axios.put(
-                `http://https://jobconnect-fvcb.onrender.com/api/users/${user.userId}/role`,
+                `https://jobconnect-fvcb.onrender.com/api/users/${user.userId}/role`,
                 { userRole: newRole },
                 {
                     headers: {
@@ -156,7 +156,7 @@ function AdminUsers() {
         try {
 
             const response = await axios.delete(
-                `http://https://jobconnect-fvcb.onrender.com/api/users/${user.userId}`,
+                `https://jobconnect-fvcb.onrender.com/api/users/${user.userId}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`

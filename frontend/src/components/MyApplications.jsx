@@ -87,7 +87,7 @@ function MyApplications() {
         if (fileName) {
 
             window.open(
-                `http://https://jobconnect-fvcb.onrender.com/api/resumes/view/${encodeURIComponent(fileName)}`,
+                `https://jobconnect-fvcb.onrender.com/api/resumes/view/${encodeURIComponent(fileName)}`,
                 '_blank',
                 'noopener,noreferrer'
             );
@@ -103,7 +103,7 @@ function MyApplications() {
         if (fileName) {
 
             window.open(
-                `http://https://jobconnect-fvcb.onrender.com/api/resumes/download/${encodeURIComponent(fileName)}`,
+                `https://jobconnect-fvcb.onrender.com/api/resumes/download/${encodeURIComponent(fileName)}`,
                 '_blank',
                 'noopener,noreferrer'
             );

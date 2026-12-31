@@ -41,7 +41,7 @@ function Login() {
             setLoading(true);
 
             const response = await axios.post(
-                'http://https://jobconnect-fvcb.onrender.com/api/auth/login',
+                'https://jobconnect-fvcb.onrender.com/api/auth/login',
                 {
                     email: trimmedEmail,
                     password: password

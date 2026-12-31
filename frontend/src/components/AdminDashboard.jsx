@@ -70,22 +70,22 @@ function AdminDashboard() {
                 const [s, u, j, a] = await Promise.all([
 
                     axios.get(
-                        `http://https://jobconnect-fvcb.onrender.com/api/admin/dashboard/${id}`,
+                        `https://jobconnect-fvcb.onrender.com/api/admin/dashboard/${id}`,
                         config
                     ),
 
                     axios.get(
-                        `http://https://jobconnect-fvcb.onrender.com/api/admin/users/${id}`,
+                        `https://jobconnect-fvcb.onrender.com/api/admin/users/${id}`,
                         config
                     ),
 
                     axios.get(
-                        `http://https://jobconnect-fvcb.onrender.com/api/admin/jobs/${id}`,
+                        `https://jobconnect-fvcb.onrender.com/api/admin/jobs/${id}`,
                         config
                     ),
 
                     axios.get(
-                        `http://https://jobconnect-fvcb.onrender.com/api/admin/applications/${id}`,
+                        `https://jobconnect-fvcb.onrender.com/api/admin/applications/${id}`,
                         config
                     )
 
@@ -127,7 +127,7 @@ function AdminDashboard() {
             setUpdatingId(applicationId);
 
             const response = await axios.put(
-                `http://https://jobconnect-fvcb.onrender.com/api/applications/${applicationId}/status`,
+                `https://jobconnect-fvcb.onrender.com/api/applications/${applicationId}/status`,
                 {
                     applicationStatus: newStatus
                 },
@@ -206,7 +206,7 @@ function AdminDashboard() {
         try {
 
             const response = await axios.put(
-                `http://https://jobconnect-fvcb.onrender.com/api/jobs/${editingJobId}`,
+                `https://jobconnect-fvcb.onrender.com/api/jobs/${editingJobId}`,
                 {
                     ...editJob,
                     postedBy: jobs.find(
@@ -269,7 +269,7 @@ function AdminDashboard() {
         try {
 
             await axios.delete(
-                `http://https://jobconnect-fvcb.onrender.com/api/jobs/${job.jobId}`,
+                `https://jobconnect-fvcb.onrender.com/api/jobs/${job.jobId}`,
                 config
             );
 
